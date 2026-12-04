@@ -1,0 +1,2 @@
+import { MetadataRoute } from 'next'; import { listings } from './lib/listings';
+export default function sitemap():MetadataRoute.Sitemap{const base='https://nestghana.example.com';return[{url:base,lastModified:new Date(),changeFrequency:'weekly',priority:1},{url:`${base}/#listings`,lastModified:new Date(),priority:.8},...listings.map(x=>({url:`${base}/listings/${x.slug}`,lastModified:new Date(),changeFrequency:'weekly' as const,priority:.7}))]}
